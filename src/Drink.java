@@ -15,6 +15,7 @@ public class Drink extends MenuItem {
         super(pName, pCost, pType);
         isAlcoholic = pIsAlcoholic;
         isCaffeinated = pIsCaffeinated;
+        super.itemType = "Drink";
     }
     
     // get method for isAlcoholic
@@ -36,11 +37,18 @@ public class Drink extends MenuItem {
     public void setIsCaffeinated(boolean pIsCaffeinated) {
         isCaffeinated = pIsCaffeinated;
     }
-    
+
+    public String getComponent() {
+        return "{\n" +
+                "Item Type: " + itemType + "\n" +
+                this.toString()
+                + "\n}";
+    }
+
     @Override
     public String toString() {
         return String.format("%s: %s\n%s: %s",
-                "Alcoholic?", isAlcoholic,
-                "Caffeinated?", isCaffeinated) + super.toString();
+                "Alcoholic:", isAlcoholic,
+                "Caffeinated:", isCaffeinated) + super.toString();
     }    
 }

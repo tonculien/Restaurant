@@ -1,6 +1,4 @@
 
-package lab6javafxevanavery;
-
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -16,12 +14,12 @@ import javafx.stage.Stage;
 
 public class TableSelectionExample extends Application {
 
-    public static class RestaurantTable {
+    public static class Table {
         private int tableNumber;
         private int seats;
         private boolean isOccupied;
 
-        public RestaurantTable(int tableNumber, int seats, boolean isOccupied) {
+        public Table(int tableNumber, int seats, boolean isOccupied) {
             this.tableNumber = tableNumber;
             this.seats = seats;
             this.isOccupied = isOccupied;
@@ -36,24 +34,24 @@ public class TableSelectionExample extends Application {
     @Override
     public void start(Stage primaryStage) {
         // 1. Sample table data (enough items to test the scroll bar)
-        ObservableList<RestaurantTable> tables = FXCollections.observableArrayList(
-            new RestaurantTable(1, 2, false),
-            new RestaurantTable(2, 4, true),
-            new RestaurantTable(3, 6, false),
-            new RestaurantTable(4, 2, false),
-            new RestaurantTable(5, 8, false),
-            new RestaurantTable(6, 4, true),
-            new RestaurantTable(7, 2, false),
-            new RestaurantTable(8, 4, false)
+        ObservableList<Table> tables = FXCollections.observableArrayList(
+            new Table(1, 2, false),
+            new Table(2, 4, true),
+            new Table(3, 6, false),
+            new Table(4, 2, false),
+            new Table(5, 8, false),
+            new Table(6, 4, true),
+            new Table(7, 2, false),
+            new Table(8, 4, false)
         );
 
         // 2. Create the ListView and custom CellFactory
-        ListView<RestaurantTable> tableListView = new ListView<>(tables);
+        ListView<Table> tableListView = new ListView<>(tables);
         tableListView.setPrefHeight(180); // Small height forces the scroll bar to appear
 
         tableListView.setCellFactory(param -> new ListCell<>() {
             @Override
-            protected void updateItem(RestaurantTable table, boolean empty) {
+            protected void updateItem(Table table, boolean empty) {
                 super.updateItem(table, empty);
 
                 if (empty || table == null) {
@@ -79,7 +77,7 @@ public class TableSelectionExample extends Application {
         Button seatButton = new Button("Seat Guests at Selected Table");
 
         seatButton.setOnAction(e -> {
-            RestaurantTable selected = tableListView.getSelectionModel().getSelectedItem();
+            Table selected = tableListView.getSelectionModel().getSelectedItem();
             if (selected != null && !selected.isOccupied()) {
                 selected.setOccupied(true);
                 tableListView.getSelectionModel().clearSelection();

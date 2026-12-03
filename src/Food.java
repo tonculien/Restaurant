@@ -17,6 +17,7 @@ public class Food extends MenuItem {
         flavor = pFlavor;
         isVegetarian = pIsVegetarian;
         allergyRisk = pAllergyRisk;
+        super.itemType = "Food";
     }
     
     // get method for flavor
@@ -48,7 +49,13 @@ public class Food extends MenuItem {
     public void setAllergyRisk(boolean pAllergyRisk) {
         allergyRisk = pAllergyRisk;
     }
-    
+
+    public String getComponent() {
+        return "{\n" +
+                "Item Type: " + itemType + "\n" +
+                this.toString()
+                + "\n}";
+    }
     @Override
     public String toString() {
         return String.format("%s: %s\n%s: %s\n%s: %s",

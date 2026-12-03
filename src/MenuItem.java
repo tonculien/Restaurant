@@ -5,11 +5,12 @@
 // BigDecimal is used to store accurate prices
 import java.math.BigDecimal;
 
-public abstract class MenuItem {
+public abstract class MenuItem implements Savable {
     // instance variables
     private String name;
     private BigDecimal cost;
     private String type;
+    protected String itemType;
     
     // explicit constructor
     public MenuItem(String pName, BigDecimal pCost, String pType) {

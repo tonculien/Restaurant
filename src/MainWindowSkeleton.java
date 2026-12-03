@@ -1,5 +1,3 @@
-package mainwindowskeleton;
-
 import javafx.application.Application;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.Button;

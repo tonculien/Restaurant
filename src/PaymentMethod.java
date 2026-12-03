@@ -1,11 +1,11 @@
 import java.math.BigDecimal;
 
-interface Payment {
+interface PaymentMethod {
     String paymentMethod();
     boolean pay(BigDecimal amount);
 }
 
-class Cash implements Payment {
+class Cash implements PaymentMethod {
     BigDecimal cost, amountTendered, changeDue, remaining;
     boolean process;
 
@@ -47,7 +47,7 @@ class Cash implements Payment {
     }
 }
 
-class Card implements Payment {
+class Card implements PaymentMethod {
     BigDecimal cost, tip;
 
     public boolean pay(BigDecimal amount) {

@@ -8,5 +8,7 @@
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" name="javafx" level="project" />
+    <orderEntry type="library" name="javafx-base-21.0.13-linux" level="project" />
+    <orderEntry type="library" name="javafx-base-21.0.13-linux1" level="project" />
   </component>
 </module>
