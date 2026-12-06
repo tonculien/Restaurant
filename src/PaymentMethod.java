@@ -1,3 +1,5 @@
+package javafxfinalproject;
+
 import java.math.BigDecimal;
 
 interface PaymentMethod {
@@ -39,24 +41,28 @@ class Cash implements PaymentMethod {
     }
 
     public String toString() {
-        return "CASH"
-                + "\n\t" + "Amount Applied: " + cost
-                + "\n\tCash Tendered: " + amountTendered
-                + "\n\tChange Due: " + changeDue
-                + "\n\tBalance Remaining: " + remaining;
+        return "Payment Type - Cash"
+                + "\n\tAmount Applied: $" + String.format("%.2f", cost)
+                + "\n\tCash Tendered: $" + String.format("%.2f", amountTendered)
+                + "\n\tChange Due: $" + String.format("%.2f", changeDue)
+                + "\n\tBalance Remaining: $" + String.format("%.2f", remaining);
     }
 }
 
 class Card implements PaymentMethod {
-    BigDecimal cost, tip;
-
+    BigDecimal cost;
+    BigDecimal tip = BigDecimal.ZERO;
+    
+    public Card(BigDecimal cost) {
+        this.cost = cost;
+    }
+    
     public boolean pay(BigDecimal amount) {
-        if (amount.compareTo(cost) == 0) return true;
-        return false;
+        return amount.compareTo(cost) == 0;
     }
 
     public boolean addTip(BigDecimal amount) {
-        if (amount.compareTo(new BigDecimal(0)) <= 0) return false;
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) return false;
         tip = amount;
         return true;
     }
@@ -66,8 +72,8 @@ class Card implements PaymentMethod {
     }
 
     public String toString() {
-        return "CARD"
-                + "\n\tAmount Applied: " + cost
-                + "\n\tTips: " + tip;
+        return "Payment Type - Card"
+                + "\n\tAmount Applied: $" + String.format("%.2f", cost)
+                + "\n\tTip Amount: $" + String.format("%.2f", tip);
     }
 }
