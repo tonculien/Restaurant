@@ -1,5 +1,6 @@
-// Programmer: Evan Avery
-// 'date'
+
+package javafxfinalproject;
+
 // subclass that defines specific attributes of a resturant's food
 
 import java.math.BigDecimal;
@@ -17,7 +18,6 @@ public class Food extends MenuItem {
         flavor = pFlavor;
         isVegetarian = pIsVegetarian;
         allergyRisk = pAllergyRisk;
-        super.itemType = "Food";
     }
     
     // get method for flavor
@@ -49,18 +49,12 @@ public class Food extends MenuItem {
     public void setAllergyRisk(boolean pAllergyRisk) {
         allergyRisk = pAllergyRisk;
     }
-
-    public String getComponent() {
-        return "{\n" +
-                "Item Type: " + itemType + "\n" +
-                this.toString()
-                + "\n}";
-    }
+    
     @Override
     public String toString() {
-        return String.format("%s: %s\n%s: %s\n%s: %s",
+        return super.toString() + String.format("\n%s: %s\n%s: %s\n%s: %s",
                 "Flavor", flavor,
                 "Vegetarian?", isVegetarian,
-                "Allergy Risk?", allergyRisk) + super.toString();
+                "Allergy Risk?", allergyRisk);
     }
 }

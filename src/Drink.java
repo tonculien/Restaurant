@@ -1,5 +1,6 @@
-// Programmer: Eric Avery
-// 'date'
+
+package javafxfinalproject;
+
 // subclass that defines specific attributes of a resturant's drinks
 
 import java.math.BigDecimal;
@@ -15,7 +16,6 @@ public class Drink extends MenuItem {
         super(pName, pCost, pType);
         isAlcoholic = pIsAlcoholic;
         isCaffeinated = pIsCaffeinated;
-        super.itemType = "Drink";
     }
     
     // get method for isAlcoholic
@@ -37,18 +37,11 @@ public class Drink extends MenuItem {
     public void setIsCaffeinated(boolean pIsCaffeinated) {
         isCaffeinated = pIsCaffeinated;
     }
-
-    public String getComponent() {
-        return "{\n" +
-                "Item Type: " + itemType + "\n" +
-                this.toString()
-                + "\n}";
-    }
-
+    
     @Override
     public String toString() {
-        return String.format("%s: %s\n%s: %s",
-                "Alcoholic:", isAlcoholic,
-                "Caffeinated:", isCaffeinated) + super.toString();
+        return super.toString() + String.format("\n%s: %s\n%s: %s",
+                "Alcoholic?", isAlcoholic,
+                "Caffeinated?", isCaffeinated);
     }    
 }
