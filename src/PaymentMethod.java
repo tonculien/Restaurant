@@ -1,5 +1,3 @@
-package javafxfinalproject;
-
 import java.math.BigDecimal;
 
 interface PaymentMethod {

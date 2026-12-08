@@ -9,11 +9,11 @@ import javafx.stage.Stage;
 import java.util.List;
 
 public class Main extends Application {
-    public static List<MenuItem> menu;
-    public static QueueOfOrder queueOfOrder;
-    public static Table tableList;
-    public static List
-    @Override
+//    public static List<MenuItem> menu;
+//    public static QueueOfOrder queueOfOrder;
+//    public static Table tableList;
+//    public static List
+//    @Override
 
     public void init() {
 

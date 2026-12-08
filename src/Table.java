@@ -2,25 +2,23 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Table {
-    private List <MenuItem> itemList = new ArrayList<>();
-    private int tableNumber, seats;
+public class Table implements Savable {
+    private SaveList <MenuItem> itemList = new SaveList<>();
+    private int seats;
     private boolean isOccupied;
+    private String name;
 
-    public Table(int number, int seats, boolean isOccupied) {
-        tableNumber = number;
+    public Table(String tableName, int seats, boolean isOccupied) {
+        name = tableName;
         this.seats = seats;
         this.isOccupied = isOccupied;
     }
 
-    public int getTableNumber() { return tableNumber; }
+    public String getTableName() { return name; }
     public int getSeats() { return seats; }
     public boolean isOccupied() { return isOccupied; }
     public void setOccupied(boolean occupied) { isOccupied = occupied; }
 
-    public void order(List<MenuItem> orderList) {
-        itemList = orderList;
-    }
 
     public void addOrder(Order ord) {
         if (ord == null || ord.getList().isEmpty()) return;
@@ -28,34 +26,46 @@ public class Table {
     }
 
     public void addMoreItems(List<? extends MenuItem> orderlist) {
-        itemList.addAll(orderlist);
+        for (MenuItem item: orderlist) itemList.add(item);
     }
 
     public List<MenuItem> getOrderList() {
-        return itemList;
+        return itemList.getList();
     }
 
     public BigDecimal cost() {
         BigDecimal total = new BigDecimal(0);
-        for (MenuItem item: itemList) {
+        for (MenuItem item: itemList.getList()) {
             total.add(item.getCost());
         }
         return total;
     }
 
+    public String getComponent() {
+        String body = toString() + "\n" + "Item List: [\n" + itemList.dataToSave().indent(1) + "]";
+        return "{\n" + body.indent(1) + "}";
+    }
 
+    public static Table getTable(String name, SaveList<Table> tableSaveList) {
+        for (Table t : tableSaveList.getList())
+            if (t.getTableName().equals(name)) return t;
+        return null;
+    }
 
     @Override
     public String toString() {
-        String str = "";
-        for (MenuItem item: itemList) {
-            str += item + "\n";
-        }
-        return "Table number: " + tableNumber + "\n" + str;
+        return "Table number: " + name +
+                "\nSeats: " + seats +
+                "\nOccupied: " + isOccupied;
     }
 
     public boolean equals(Object o) {
         if (!(o instanceof Table)) return false;
-        return ((Table) o).tableNumber == tableNumber;
+        return ((Table) o).name.equals(name);
+    }
+
+    public void clear() {
+        itemList.getList().clear();
+        isOccupied = false;
     }
 }

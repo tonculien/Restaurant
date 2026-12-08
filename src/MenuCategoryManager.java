@@ -1,5 +1,5 @@
 
-package javafxfinalproject;
+
 
 // restricting T to MenuItem or its subclasses lets your manager safely call shared parent methods like getName() inside the class
 // you can store the items in an ObservableList<T> so any ListView or TableView bound to it updates automatically

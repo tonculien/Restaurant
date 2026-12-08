@@ -3,9 +3,9 @@ import java.util.List;
 
 class Order {
     private List<MenuItem> itemList;
-    private int table_number;
-    public Order(int pTable_number, List<? extends MenuItem> list) {
-        table_number = pTable_number;
+    private String tableName;
+    public Order(String pTableName, List<? extends MenuItem> list) {
+        tableName = pTableName;
         itemList = new LinkedList<>();
         itemList.addAll(list);
     }
@@ -14,11 +14,11 @@ class Order {
         return itemList;
     }
 
-    public int getTableNumber() {
-        return table_number;
+    public String getTableNumber() {
+        return tableName;
     }
 
-    public void setTable_number(int number) {
-        table_number = number;
+    public void setTable_number(String name) {
+        tableName = name;
     }
 }
