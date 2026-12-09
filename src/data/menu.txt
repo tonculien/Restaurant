@@ -1,0 +1,86 @@
+{
+ Item Type: Food
+ Flavor: Savory
+ Vegetarian?: false
+ Allergy Risk?: false
+ Name: Beef Pho
+ Cost: 12.50
+ Type: Main
+},
+{
+ Item Type: Food
+ Flavor: Smoky
+ Vegetarian?: false
+ Allergy Risk?: false
+ Name: Grilled Pork Banh Mi
+ Cost: 8.00
+ Type: Main
+},
+{
+ Item Type: Food
+ Flavor: Savory
+ Vegetarian?: false
+ Allergy Risk?: true
+ Name: Shrimp Fried Rice
+ Cost: 11.00
+ Type: Main
+},
+{
+ Item Type: Food
+ Flavor: Spicy
+ Vegetarian?: true
+ Allergy Risk?: false
+ Name: Tofu Curry
+ Cost: 10.50
+ Type: Main
+},
+{
+ Item Type: Food
+ Flavor: Fresh
+ Vegetarian?: true
+ Allergy Risk?: true
+ Name: Spring Rolls
+ Cost: 6.00
+ Type: Appetizer
+},
+{
+ Item Type: Food
+ Flavor: Sweet
+ Vegetarian?: true
+ Allergy Risk?: true
+ Name: Coconut Flan
+ Cost: 4.50
+ Type: Dessert
+},
+{
+ Item Type: Drink
+ Alcoholic: false
+ Caffeinated: true
+ Name: Iced Milk Coffee
+ Cost: 4.00
+ Type: Coffee
+},
+{
+ Item Type: Drink
+ Alcoholic: false
+ Caffeinated: true
+ Name: Green Tea
+ Cost: 2.50
+ Type: Tea
+},
+{
+ Item Type: Drink
+ Alcoholic: false
+ Caffeinated: false
+ Name: Fresh Orange Juice
+ Cost: 3.50
+ Type: Juice
+},
+{
+ Item Type: Drink
+ Alcoholic: true
+ Caffeinated: false
+ Name: Draft Beer
+ Cost: 5.00
+ Type: Beer
+}

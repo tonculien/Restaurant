@@ -4,6 +4,9 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.TextInputDialog;
+
+import java.io.File;
+import java.io.IOException;
 import java.util.Optional;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -68,7 +71,44 @@ public class MainTableOrderWindow extends Application {
     private final ArrayList<LinkedList<MenuItem>> completedOrders = new ArrayList<>();
 
 
-    private SaveList<Table> tableSaveList = new SaveList<>();
+    private final Restaurant restaurant = new Restaurant();
+
+    private static final String DATA_FOLDER = "src/data/";
+    private static final String ORDER_FILE   = DATA_FOLDER + "orders.txt";
+    private static final String MENU_FILE    = DATA_FOLDER + "menu.txt";
+    private static final String TABLE_FILE   = DATA_FOLDER + "tables.txt";
+    private static final String HISTORY_FILE = DATA_FOLDER + "history-payment.txt";
+
+
+    private void ensureDataFiles() {
+        File folder = new File(DATA_FOLDER);
+        if (!folder.exists()) folder.mkdirs();
+
+        String[] files = {ORDER_FILE, MENU_FILE, TABLE_FILE, HISTORY_FILE};
+        for (String path : files) {
+            File file = new File(path);
+            try {
+                if (!file.exists()) file.createNewFile();      // empty file
+            } catch (IOException e) {
+                System.err.println("Cannot create " + path);
+            }
+        }
+    }
+
+    private void initData() {
+        ensureDataFiles();
+
+        restaurant.setPath(ORDER_FILE, MENU_FILE, TABLE_FILE, HISTORY_FILE);
+        restaurant.loadData();
+
+        for (Table t : restaurant.tableSaveList.getList()) {
+            if (t.isOccupied()) {
+                activeTableQueue.offer(t.getTableName());
+                tableOrders.put(t.getTableName(), new LinkedList<>(t.getOrderList()));
+            }
+        }
+    }
+
 
     @Override
     public void start(Stage primaryStage) {
@@ -77,10 +117,13 @@ public class MainTableOrderWindow extends Application {
         window = primaryStage;
         window.setTitle("Restaurant");
 
+        initData();
+
         mainScene = buildMainScene();
         pickerScene = buildPickerScene();
         payScene = buildPayScene();
         restaurantMenuScene = buildMenuScene();
+        refreshMainTableFromQueue();
 
         // set the starting screen of the application to mainScene
         window.setScene(mainScene);
@@ -122,18 +165,25 @@ public class MainTableOrderWindow extends Application {
         pickerTableList = createTwoColumnTable(true);
 
         // populate 10 rows of 2-element String arrays, separated by odd/even numbers
-        pickerTableList.getItems().addAll(
-            new String[]{"Table #1", "Table #2"},
-            new String[]{"Table #3", "Table #4"},
-            new String[]{"Table #5", "Table #6"},
-            new String[]{"Table #7", "Table #8"},
-            new String[]{"Table #9", "Table #10"},
-            new String[]{"Table #11", "Table #12"},
-            new String[]{"Table #13", "Table #14"},
-            new String[]{"Table #15", "Table #16"},
-            new String[]{"Table #17", "Table #18"},
-            new String[]{"Table #19", "Table #20"}
-        );
+//        pickerTableList.getItems().addAll(
+//            new String[]{"Table #1", "Table #2"},
+//            new String[]{"Table #3", "Table #4"},
+//            new String[]{"Table #5", "Table #6"},
+//            new String[]{"Table #7", "Table #8"},
+//            new String[]{"Table #9", "Table #10"},
+//            new String[]{"Table #11", "Table #12"},
+//            new String[]{"Table #13", "Table #14"},
+//            new String[]{"Table #15", "Table #16"},
+//            new String[]{"Table #17", "Table #18"},
+//            new String[]{"Table #19", "Table #20"}
+//        );
+
+        List<Table> tables = restaurant.tableSaveList.getList();
+        for (int i = 0; i < tables.size(); i += 2) {
+            String left  = tables.get(i).getTableName();
+            String right = (i + 1 < tables.size()) ? tables.get(i + 1).getTableName() : "";
+            pickerTableList.getItems().add(new String[]{left, right});
+        }
 
         // button to return to mainScene without selecting a table
         Button backBtn = new Button ("Back");
@@ -250,6 +300,8 @@ public class MainTableOrderWindow extends Application {
         System.out.println(selectedTable + " has paid for their order with their " + method.paymentMethod() + ".");
         System.out.println(method);
 
+        restaurant.checkout(selectedTable, method);
+
         // show a popup receipt before makePay clears selectedTable
         Alert confirmAlert = new Alert(Alert.AlertType.INFORMATION);
         confirmAlert.setTitle("Thank You for Paying!");
@@ -339,7 +391,7 @@ public class MainTableOrderWindow extends Application {
     //------------- RESTAURANT MENU SCENE --------------\\
     private Scene buildMenuScene() {
         // load all menu items from menu.txt using the static file-parsing helper
-        ArrayList<MenuItem> loadedMenu = MenuItem.loadMenu("menu.txt");
+        ArrayList<MenuItem> loadedMenu = new ArrayList<>(restaurant.menu.getList());
 
         // create bounded generic managers (T extends MenuItem) to separate Food and Drink items
         MenuCategoryManager<Food> foodManager = new MenuCategoryManager<>();
@@ -533,6 +585,8 @@ public class MainTableOrderWindow extends Application {
         // bind this order to the chosen table name in the map and log it in completedOrders
         tableOrders.put(selectedTable, savedOrder);
         completedOrders.add(savedOrder);
+
+        restaurant.placeOrder(selectedTable, savedOrder);
 
         // add the table to the active queue so it appears on the right side of mainScene
         if (!activeTableQueue.contains(selectedTable)) {

@@ -1,0 +1,41 @@
+{
+ Date: 09/12/2026 16:39:09
+ Table: {
+  Table number: Table #4
+  Seats: 6
+  Occupied: true
+  Item List: [
+   {
+    Item Type: Food
+    Flavor: Fresh
+    Vegetarian?: true
+    Allergy Risk?: true
+    Name: Spring Rolls
+    Cost: 6.00
+    Type: Appetizer
+   },
+   {
+    Item Type: Drink
+    Alcoholic: false
+    Caffeinated: true
+    Name: Iced Milk Coffee
+    Cost: 4.00
+    Type: Coffee
+   },
+   {
+    Item Type: Food
+    Flavor: Sweet
+    Vegetarian?: true
+    Allergy Risk?: true
+    Name: Coconut Flan
+    Cost: 4.50
+    Type: Dessert
+   }
+  ]
+ }
+ Payment Method: {
+  Payment Type: Cash
+  Amount Applied: 14.50
+  Cash Tendered: 15.00
+ }
+},

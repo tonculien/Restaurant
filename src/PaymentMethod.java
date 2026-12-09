@@ -1,8 +1,23 @@
 import java.math.BigDecimal;
+import java.util.Map;
 
-interface PaymentMethod {
+interface PaymentMethod extends Savable {
     String paymentMethod();
     boolean pay(BigDecimal amount);
+
+    // rebuilds a Cash or Card from the saved "Key: value" lines
+    static PaymentMethod fromFields(Map<String, String> f) {
+        BigDecimal cost = new BigDecimal(f.get("Amount Applied"));
+
+        if (f.get("Payment Type").equals("Cash")) {
+            Cash cash = new Cash(cost);
+            cash.pay(new BigDecimal(f.get("Cash Tendered")));   // pay() recalculates change/remaining
+            return cash;
+        }
+        Card card = new Card(cost);
+        card.addTip(new BigDecimal(f.get("Tip Amount")));
+        return card;
+    }
 }
 
 class Cash implements PaymentMethod {
@@ -38,6 +53,14 @@ class Cash implements PaymentMethod {
         return "cash";
     }
 
+    // saves only the data needed to rebuild the payment; change/remaining are recalculated by pay()
+    public String getComponent() {
+        String body = "Payment Type: Cash\n"
+                + "Amount Applied: " + cost + "\n"
+                + "Cash Tendered: " + amountTendered;
+        return "{\n" + body.indent(1) + "}";
+    }
+
     public String toString() {
         return "Payment Type - Cash"
                 + "\n\tAmount Applied: $" + String.format("%.2f", cost)
@@ -67,6 +90,13 @@ class Card implements PaymentMethod {
 
     public String paymentMethod() {
         return "card";
+    }
+
+    public String getComponent() {
+        String body = "Payment Type: Card\n"
+                + "Amount Applied: " + cost + "\n"
+                + "Tip Amount: " + tip;
+        return "{\n" + body.indent(1) + "}";
     }
 
     public String toString() {

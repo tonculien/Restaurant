@@ -1,0 +1,165 @@
+{
+ Table number: Table #1
+ Seats: 7
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #2
+ Seats: 5
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #3
+ Seats: 7
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #4
+ Seats: 6
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #5
+ Seats: 7
+ Occupied: true
+ Item List: [
+  {
+   Item Type: Drink
+   Alcoholic: false
+   Caffeinated: true
+   Name: Iced Milk Coffee
+   Cost: 4.00
+   Type: Coffee
+  },
+  {
+   Item Type: Food
+   Flavor: Savory
+   Vegetarian?: false
+   Allergy Risk?: true
+   Name: Shrimp Fried Rice
+   Cost: 11.00
+   Type: Main
+  },
+  {
+   Item Type: Drink
+   Alcoholic: true
+   Caffeinated: false
+   Name: Draft Beer
+   Cost: 5.00
+   Type: Beer
+  }
+ ]
+},
+{
+ Table number: Table #6
+ Seats: 5
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #7
+ Seats: 5
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #8
+ Seats: 7
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #9
+ Seats: 7
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #10
+ Seats: 6
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #11
+ Seats: 4
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #12
+ Seats: 4
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #13
+ Seats: 6
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #14
+ Seats: 5
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #15
+ Seats: 7
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #16
+ Seats: 7
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #17
+ Seats: 5
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #18
+ Seats: 4
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #19
+ Seats: 5
+ Occupied: false
+ Item List: [
+ ]
+},
+{
+ Table number: Table #20
+ Seats: 7
+ Occupied: false
+ Item List: [
+ ]
+}

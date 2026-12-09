@@ -1,6 +1,12 @@
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Table implements Savable {
     private SaveList <MenuItem> itemList = new SaveList<>();
@@ -12,6 +18,49 @@ public class Table implements Savable {
         name = tableName;
         this.seats = seats;
         this.isOccupied = isOccupied;
+    }
+
+    public static List<Table> loadTables(String path) {
+        List<Table> tables = new ArrayList<>();
+        if (path == null) return tables;
+        Map<String, String> fields = new HashMap<>();
+        List<MenuItem> items = new ArrayList<>();
+        Table current = null;
+        boolean inItems = false;                     // true = currently reading the item list
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+
+                if (line.equals("Item List: [")) {          // table info finished → create Table
+                    current = new Table(fields.get("Table number"),
+                            Integer.parseInt(fields.get("Seats")),
+                            Boolean.parseBoolean(fields.get("Occupied")));
+                    fields.clear();
+                    inItems = true;
+                } else if (line.startsWith("]")) {          // item list finished
+                    assert current != null;
+                    current.addMoreItems(items);
+                    items.clear();
+                    inItems = false;
+                } else if (line.startsWith("}")) {
+                    if (inItems) {                          // end of one item
+                        items.add(MenuItem.fromFields(fields));
+                        fields.clear();
+                    } else if (current != null) {           // end of the table
+                        tables.add(current);
+                        current = null;
+                    }
+                } else if (line.contains(": ")) {
+                    String[] parts = line.split(": ", 2);
+                    fields.put(parts[0], parts[1]);
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Cannot read tables: " + path);
+        }
+        return tables;
     }
 
     public String getTableName() { return name; }
@@ -36,7 +85,7 @@ public class Table implements Savable {
     public BigDecimal cost() {
         BigDecimal total = new BigDecimal(0);
         for (MenuItem item: itemList.getList()) {
-            total.add(item.getCost());
+            total = total.add(item.getCost());
         }
         return total;
     }
