@@ -11,13 +11,13 @@ class Restaurant {
     public SaveQueue<Order> orderSaveQueue;
     public SaveList<MenuItem> menu;
     public SaveList<Table> tableSaveList;
-    public SaveList<HistoryPayment> historyPayment;
+    public SaveStack<HistoryPayment> historyPayment;
 
     public Restaurant() {
         menu = new SaveList<>();
         tableSaveList = new SaveList<>();
         orderSaveQueue = new SaveQueue<>();
-        historyPayment = new SaveList<>();
+        historyPayment = new SaveStack<>();
         Random random = new Random();
         if (tableSaveList.getList().isEmpty()) {
             for (int i = 1; i <= 20; i++)

@@ -39,3 +39,43 @@
   Cash Tendered: 15.00
  }
 },
+{
+ Date: 09/12/2026 17:23:06
+ Table: {
+  Table number: Table #5
+  Seats: 7
+  Occupied: true
+  Item List: [
+   {
+    Item Type: Drink
+    Alcoholic: false
+    Caffeinated: true
+    Name: Iced Milk Coffee
+    Cost: 4.00
+    Type: Coffee
+   },
+   {
+    Item Type: Food
+    Flavor: Savory
+    Vegetarian?: false
+    Allergy Risk?: true
+    Name: Shrimp Fried Rice
+    Cost: 11.00
+    Type: Main
+   },
+   {
+    Item Type: Drink
+    Alcoholic: true
+    Caffeinated: false
+    Name: Draft Beer
+    Cost: 5.00
+    Type: Beer
+   }
+  ]
+ }
+ Payment Method: {
+  Payment Type: Cash
+  Amount Applied: 20.00
+  Cash Tendered: 20.00
+ }
+},
